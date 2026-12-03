@@ -7,7 +7,6 @@ import { Logo } from '@/components/brand/logo'
 const icons = { instagram: Instagram, facebook: Facebook }
 
 export function Footer() {
-  // Enquanto a clínica não informar perfis oficiais, exibimos os da fundadora, identificados como tal.
   const clinicSocials = site.socials
   const socials = clinicSocials.length > 0 ? clinicSocials : site.founder.socials
   const socialsTitle = clinicSocials.length > 0 ? 'Redes sociais' : 'Redes da fundadora'
@@ -19,7 +18,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 pt-20 pb-10 sm:px-6 lg:px-8">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo tone="light" />
+            <Logo tone="light" withSlogan />
             <p className="mt-6 max-w-xs leading-relaxed text-cream-200/75">
               Atendimento multidisciplinar para o desenvolvimento infantil, com acolhimento e práticas baseadas em
               evidências.

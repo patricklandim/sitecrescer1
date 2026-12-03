@@ -1,4 +1,4 @@
-import { Clock, Instagram, Mail, MapPin, MessageCircle, type LucideIcon } from 'lucide-react'
+import { Clock, Facebook, Instagram, Mail, MapPin, MessageCircle, type LucideIcon } from 'lucide-react'
 import { site, whatsappLink } from '@/config/site'
 import { OrganicShape } from '@/components/ui/organic-shape'
 import { Reveal } from '@/components/ui/reveal'
@@ -21,6 +21,15 @@ function getChannels(): Channel[] {
   if (email) list.push({ icon: Mail, label: 'E-mail', value: email, href: `mailto:${email}` })
   if (address) list.push({ icon: MapPin, label: 'Endereço', value: address, href: mapsUrl ?? undefined, external: true })
   if (hours) list.push({ icon: Clock, label: 'Horário', value: hours })
+  for (const s of site.socials) {
+    list.push({
+      icon: s.network === 'instagram' ? Instagram : Facebook,
+      label: s.label,
+      value: s.network === 'instagram' ? '@' + s.href.replace(/\/$/, '').split('/').pop() : 'Clínica Crescer',
+      href: s.href,
+      external: true,
+    })
+  }
   return list
 }
 

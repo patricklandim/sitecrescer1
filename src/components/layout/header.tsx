@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react'
 import { motion } from 'motion/react'
-import { Menu } from 'lucide-react'
+import { Facebook, Instagram, Menu } from 'lucide-react'
 import { navItems } from '@/config/content'
+import { site } from '@/config/site'
 import { useActiveSection, useScroll } from '@/hooks/use-scroll'
 import { cn } from '@/lib/utils'
 import { Logo } from '@/components/brand/logo'
@@ -9,6 +10,7 @@ import { Button, ButtonArrow } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 
 const sectionIds = navItems.map((item) => item.href.slice(1))
+const socialIcons = { instagram: Instagram, facebook: Facebook }
 const dots = ['bg-sun', 'bg-coral', 'bg-leaf', 'bg-sky', 'bg-grape', 'bg-tangerine']
 
 export function Header() {
@@ -77,6 +79,24 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <ul className="hidden items-center gap-1 sm:flex">
+              {site.socials.map((s) => {
+                const Icon = socialIcons[s.network]
+                return (
+                  <li key={s.href}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="grid size-11 place-items-center rounded-full text-brand-900/70 transition-colors hover:bg-brand-800/8 hover:text-brand-900"
+                    >
+                      <Icon className="size-5" aria-hidden />
+                      <span className="sr-only">{s.label} da clínica (abre em nova aba)</span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
             <Button asChild size="sm" className="hidden h-11 pr-2 pl-5 sm:inline-flex">
               <a href="#contato">
                 Fale conosco
@@ -135,6 +155,27 @@ export function Header() {
                   Fale com nossa equipe
                   <ButtonArrow />
                 </Button>
+                {site.socials.length > 0 && (
+                  <ul className="mt-4 flex gap-3">
+                    {site.socials.map((s) => {
+                      const Icon = socialIcons[s.network]
+                      return (
+                        <li key={s.href} className="flex-1">
+                          <a
+                            href={s.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex h-12 items-center justify-center gap-2 rounded-full bg-brand-800/6 font-semibold text-brand-900"
+                          >
+                            <Icon className="size-5" aria-hidden />
+                            {s.label}
+                            <span className="sr-only">(abre em nova aba)</span>
+                          </a>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                )}
               </DialogContent>
             </Dialog>
           </div>

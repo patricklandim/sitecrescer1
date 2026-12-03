@@ -30,13 +30,8 @@ export const site = {
   url: null as string | null,
 
   contact: {
-    /**
-     * PENDENTE: número oficial do WhatsApp, somente dígitos com DDI e DDD (ex.: '5535999999999').
-     * O template antigo exibia "+55 35 8459-6541", que tem apenas 8 dígitos após o DDD
-     * (celulares brasileiros têm 9) e o link apontava para outro número fictício.
-     * Por segurança, a integração fica desativada até a confirmação.
-     */
-    whatsapp: null as string | null,
+    /** WhatsApp oficial: somente dígitos com DDI e DDD */
+    whatsapp: '5535984596541' as string | null,
     /** PENDENTE: e-mail oficial */
     email: null as string | null,
     /** PENDENTE: endereço completo */
@@ -54,19 +49,18 @@ export const site = {
    */
   formEndpoint: (import.meta.env.VITE_FORM_ENDPOINT as string | undefined) || null,
 
-  /** PENDENTE: perfis oficiais da clínica. */
-  socials: [] as SocialLink[],
+  /** Perfis oficiais da clínica */
+  socials: [
+    { label: 'Instagram', href: 'https://www.instagram.com/crescerdiadia/', network: 'instagram' },
+    { label: 'Facebook', href: 'https://www.facebook.com/crescerdiadia/?locale=pt_BR', network: 'facebook' },
+  ] as SocialLink[],
 
   founder: {
     name: 'Stéfany Nunes Almeida',
     role: 'Psicóloga e fundadora',
     photo: 'images/stefany-nunes.png',
     photoAlt: 'Stéfany Nunes Almeida, psicóloga e fundadora da Clínica Crescer, sorrindo com o uniforme da clínica',
-    /** Perfis pessoais encontrados no projeto original */
-    socials: [
-      { label: 'Instagram', href: 'https://www.instagram.com/stefanynunesa/', network: 'instagram' },
-      { label: 'Facebook', href: 'https://www.facebook.com/stefany.nunes.3?locale=pt_BR', network: 'facebook' },
-    ] as SocialLink[],
+    socials: [] as SocialLink[],
   },
 
   /**
@@ -94,6 +88,6 @@ export const site = {
 
 export const whatsappLink = (message?: string) => {
   if (!site.contact.whatsapp) return null
-  const text = message ? `?text=${encodeURIComponent(message)}` : ''
-  return `https://wa.me/${site.contact.whatsapp}${text}`
+  const text = message ? `&text=${encodeURIComponent(message)}` : ''
+  return `https://api.whatsapp.com/send?phone=${site.contact.whatsapp}${text}`
 }
